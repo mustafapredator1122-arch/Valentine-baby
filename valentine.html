@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Amina 💕</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  animation: bgChange 15s infinite alternate;
+}
+
+/* Background Animation */
+@keyframes bgChange {
+  0% {background: #ffccd9;}
+  25% {background: #ffe6f0;}
+  50% {background: #ffd1dc;}
+  75% {background: #ffc2e0;}
+  100% {background: #ffb3d9;}
+}
+
+h1 { color: #ff0066; margin-top: 30px; }
+
+p {
+  font-size: 18px;
+  color: #333;
+  width: 85%;
+  margin: auto;
+  line-height: 1.7;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  margin: 15px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn { background-color: #ff0066; color: white; }
+#yesBtn:hover { transform: scale(1.1); }
+
+#noBtn { background-color: #888; color: white; position: relative; }
+
+#secretBtn {
+  display: none;
+  background-color: black;
+  color: white;
+}
+
+/* Floating Animation */
+.floating {
+  position: absolute;
+  top: -20px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Lock Screen */
+#lockScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 0, 102, 0.95);
+  color: white;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-size: 28px;
+  text-align: center;
+  z-index: 999;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<h1>🐼 My Beautiful Amina 💖</h1>
+
+<img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" width="180"><br><br>
+
+<p id="message">
+My Amina… my Baby… my Begum… my Janu… 💞  
+
+You are my favorite feeling.  
+My peace. My obsession.  
+
+Even from miles away…  
+I imagine holding you close  
+and stealing the softest kiss ever 🌚💋  
+
+So Begum…  
+
+Will you be mine in every romantic, crazy, slightly naughty future we create together? 💖
+</p>
+
+<img src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif" width="200"><br>
+
+<button id="yesBtn" onclick="yes()">Yes, I’m Yours Forever 💋</button>
+<button id="noBtn" onmouseover="moveButton()">No 🙈</button>
+<br>
+<button id="secretBtn" onclick="extraKisses()">Click Here For Extra Kisses 😏💋</button>
+
+<div id="lockScreen">
+  🔒 Screen Locked 🔒 <br><br>
+  Property of Mustafa 💋 <br><br>
+  Amina / Baby / Begum / Janu ❤️ <br>
+  Officially Taken 😌💍
+</div>
+
+<script>
+
+/* Floating hearts */
+setInterval(function() {
+  createFloating("💖", 15, 35);
+}, 400);
+
+function createFloating(symbol, min, max) {
+  var el = document.createElement("div");
+  el.className = "floating";
+  el.innerHTML = symbol;
+  el.style.left = Math.random() * window.innerWidth + "px";
+  el.style.fontSize = (Math.random() * (max-min) + min) + "px";
+  el.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(el);
+  setTimeout(function() { el.remove(); }, 5000);
+}
+
+function yes() {
+
+  document.getElementById("message").innerHTML =
+  "Amina, my Baby, my Begum, my Janu… 🥺💞 <br><br> You just made me the happiest man alive. <br><br> When I finally see you… I’m pulling you close and stealing the longest kiss ever 🌚💋 <br><br> Forever Yours, Mustafa ❤️";
+
+  document.getElementById("secretBtn").style.display = "inline-block";
+
+  setTimeout(function() {
+    alert("Unlimited Hugs + 1,000,000 Kisses Activated 🌚💋");
+  }, 1000);
+
+  for (let i = 0; i < 50; i++) {
+    createFloating("💋", 20, 40);
+  }
+
+  setTimeout(function() {
+    document.getElementById("lockScreen").style.display = "flex";
+  }, 10000);
+}
+
+function extraKisses() {
+  alert("WARNING 😏💋\n\nYou asked for extra kisses… now you’re getting double 🌚❤️");
+
+  for (let i = 0; i < 80; i++) {
+    createFloating("💋", 25, 45);
+  }
+}
+
+function moveButton() {
+  var btn = document.getElementById("noBtn");
+  btn.style.position = "absolute";
+  btn.style.top = Math.random() * window.innerHeight + "px";
+  btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+</script>
+
+</body>
+</html>
